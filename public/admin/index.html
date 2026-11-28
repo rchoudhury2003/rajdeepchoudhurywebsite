@@ -2,9 +2,48 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Content Manager</title>
 </head>
 <body>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+  // Two extra blocks for Off Camera notes (the + button in the Body editor).
+  // build.js turns them into a pull quote and an inline photo with caption.
+  function enc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\n/g, ' '); }
+  function dec(s) { return String(s || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); }
+
+  CMS.registerEditorComponent({
+    id: 'quote',
+    label: 'Pull quote',
+    fields: [{ name: 'text', label: 'Quote', widget: 'text' }],
+    pattern: /^\{\{\\?<\s*quote\s*>\}\}([\s\S]*?)\{\{\\?<\s*\/quote\s*>\}\}$/,
+    fromBlock: function (m) { return { text: m[1] }; },
+    toBlock: function (o) { return '{{< quote >}}' + String(o.text || '').trim() + '{{< /quote >}}'; },
+    toPreview: function (o) {
+      return '<blockquote style="font-family:Georgia,serif;font-style:italic;font-size:1.6em;line-height:1.15;color:#E4380E;margin:1em 0">“' +
+        String(o.text || '').replace(/</g, '&lt;') + '”</blockquote>';
+    }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'photo',
+    label: 'Photo with caption',
+    fields: [
+      { name: 'src', label: 'Photo', widget: 'image' },
+      { name: 'caption', label: 'Caption', widget: 'string' },
+      { name: 'alt', label: 'Alt text (describe the photo)', widget: 'string' }
+    ],
+    pattern: /^\{\{\\?<\s*photo\s+src="([^"]*)"\s+caption="([^"]*)"\s+alt="([^"]*)"\s*>\}\}$/,
+    fromBlock: function (m) { return { src: m[1], caption: dec(m[2]), alt: dec(m[3]) }; },
+    toBlock: function (o) { return '{{< photo src="' + enc(o.src) + '" caption="' + enc(o.caption) + '" alt="' + enc(o.alt) + '" >}}'; },
+    toPreview: function (o, getAsset) {
+      var src = o.src && getAsset ? getAsset(o.src) : o.src;
+      return '<figure style="margin:1em 0 1em 40%;width:50%"><img src="' + (src || '') + '" style="width:100%"><figcaption style="font:12px sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#555">' +
+        String(o.caption || '').replace(/</g, '&lt;') + '</figcaption></figure>';
+    }
+  });
+</script>
 </body>
 </html>

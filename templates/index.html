@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<script src="/assets/home.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="root home">
+{{> chrome}}
+
+<div class="home-bg" aria-hidden="true">
+  <div class="mq" style="--dur:60s"><span>Rajdeep</span><span>Rajdeep</span><span>Rajdeep</span><span>Rajdeep</span></div>
+  <div class="mq rev" style="--dur:75s"><span>Choudhury</span><span>Choudhury</span><span>Choudhury</span><span>Choudhury</span></div>
+</div>
+
+<main>
+  <h1 class="sr-only">Rajdeep Choudhury — photographs, films and random thoughts</h1>
+
+  <section id="collage" class="collage" aria-label="Selected work"></section>
+
+  <section class="about" aria-label="About">
+    <div class="about-card">
+      <h2 class="serif-title">{{bio_title}}</h2>
+      <div class="bio">{{{bio_html}}}</div>
+    </div>
+  </section>
+
+  <section id="elsewhere" class="elsewhere" aria-labelledby="elsewhere-h">
+    <div class="label"><h2 id="elsewhere-h">Elsewhere</h2><span>Watch / Follow / Listen</span></div>
+    <div class="rows">{{{links_html}}}</div>
+  </section>
+</main>
+</div>
+<script id="rc-data" type="application/json">{{{data}}}</script>
+</body>
+</html>

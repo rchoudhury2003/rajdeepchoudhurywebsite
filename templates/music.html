@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<script src="/assets/music.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<h1 class="sr-only">Music</h1>
+<div class="giant" aria-hidden="true">
+  <div class="mq" style="--gt:31vw;--gtp:46vw;--dur:30s"><span>Music</span><span>Music</span><span>Music</span><span>Music</span></div>
+</div>
+
+<main class="music-main">
+  <section id="single" class="single" aria-label="Released single"></section>
+</main>
+</div>
+<script id="rc-data" type="application/json">{{{data}}}</script>
+</body>
+</html>

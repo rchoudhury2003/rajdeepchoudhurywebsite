@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<h1 class="sr-only">Off Camera</h1>
+<div class="giant" aria-hidden="true">
+  <div class="mq" style="--gt:24vw;--gtp:40vw;--dur:36s"><span>Off Camera</span><span>Off Camera</span><span>Off Camera</span><span>Off Camera</span></div>
+</div>
+<div class="subline"><span>Random thoughts, written when the camera’s away</span></div>
+
+<main class="notes-main">
+  <div class="note-list" {{list_hidden}}>
+      {{{rows_html}}}
+  </div>
+</main>
+</div>
+</body>
+</html>

@@ -3,5 +3,12 @@
   "private": true,
   "scripts": {
     "build": "node build.js"
+  },
+  "dependencies": {
+    "image-size": "^2.2.0",
+    "marked": "^15.0.12"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.5"
   }
 }

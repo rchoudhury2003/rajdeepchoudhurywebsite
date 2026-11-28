@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<script src="/assets/photobook.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<main class="book-page">
+  <section class="book-head" aria-label="About this photobook">
+    <div class="bh-left">
+      <a href="/photography/" class="eyebrow hov back">← All photobooks</a>
+      <h1 class="serif-title bh-title">{{book_title}}</h1>
+    </div>
+    <div class="bh-right body-text">
+      <div class="intro">{{{intro_html}}}</div>
+      <span class="meta">{{book_meta}}</span>
+    </div>
+  </section>
+
+  <section id="bgrid" class="bgrid" aria-label="Photographs"></section>
+
+  <a href="{{next_href}}" class="row hov next-book" {{next_hidden}}>
+    <span class="small">Next photobook</span>
+    <span class="big">{{next_title}} →</span>
+  </a>
+</main>
+</div>
+<script id="rc-data" type="application/json">{{{data}}}</script>
+</body>
+</html>

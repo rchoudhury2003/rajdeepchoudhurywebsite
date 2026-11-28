@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<script src="/assets/photography.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<h1 class="sr-only">Photography</h1>
+<div class="giant" aria-hidden="true">
+  <div class="mq" style="--gt:15.8vw;--gtp:30vw;--dur:44s"><span>Photography</span><span>Photography</span><span>Photography</span><span>Photography</span></div>
+</div>
+
+<main class="photo-main">
+  <section id="pgrid" class="pgrid" aria-label="Photographs and photobooks"></section>
+</main>
+</div>
+<script id="rc-data" type="application/json">{{{data}}}</script>
+</body>
+</html>

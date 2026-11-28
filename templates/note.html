@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<main class="note-page">
+  <article>
+    <header class="note-head">
+      <div class="nh-left">
+        <a href="/off-camera/" class="eyebrow hov back">← Off Camera</a>
+        <h1 class="serif-title nh-title">{{note_title}}</h1>
+      </div>
+      <div class="nh-right">
+        <p class="body-text" {{standfirst_hidden}}>{{standfirst}}</p>
+        <span class="meta">{{note_meta}}</span>
+      </div>
+    </header>
+
+    {{{lead_html}}}
+
+    <div class="note-body">
+      {{{body_html}}}
+      <p class="sign">— Rajdeep</p>
+    </div>
+  </article>
+
+  <nav class="rows note-nav" aria-label="More notes" {{nav_hidden}}>{{{nav_html}}}</nav>
+</main>
+</div>
+</body>
+</html>

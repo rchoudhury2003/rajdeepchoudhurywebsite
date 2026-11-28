@@ -4,60 +4,246 @@ backend:
   branch: main
   base_url: https://rajdeep-cms-auth.choudhuryrajdeep24.workers.dev
 
+# When the custom domain is live, change these two lines (build.js reads site_url for share links).
+site_url: https://rajdeepchoudhury.choudhuryrajdeep24.workers.dev
+display_url: https://rajdeepchoudhury.choudhuryrajdeep24.workers.dev
+
 media_folder: "public/content/images"
 public_folder: "/content/images"
 
 collections:
-  - name: "posts"
-    label: "Posts"
-    folder: "public/content/posts"
-    create: true
-    format: "json"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    media_folder: "/public/content/images/posts"
-    public_folder: "/content/images/posts"
-    fields:
-      - { label: "Type", name: "type", widget: "select", options: ["photo", "film", "note", "music"] }
-      - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Text", name: "text", widget: "text" }
-      - { label: "Photo", name: "photo", widget: "image", required: false }
-      - { label: "Video link (YouTube URL)", name: "video_url", widget: "string", required: false }
-      - { label: "Link label", name: "link", widget: "string", required: false, default: "Watch on YouTube" }
 
-  - name: "photos"
-    label: "Gallery Photos"
-    folder: "public/content/photos"
+  # ───────────────────────────── 1. Settings ─────────────────────────────
+  - name: "settings"
+    label: "Settings"
+    editor: { preview: false }
+    files:
+      - name: "settings"
+        label: "Bio, links & colour"
+        file: "public/content/settings.json"
+        media_folder: "/public/content/images/settings"
+        public_folder: "/content/images/settings"
+        fields:
+          - { label: "About title", name: "bio_title", widget: "string", default: "Photographs, films & random thoughts" }
+          - label: "Bio paragraphs"
+            name: "bio"
+            widget: "list"
+            hint: "Shown in the About card on the home page. One item = one paragraph."
+            field: { label: "Paragraph", name: "text", widget: "text" }
+          - { label: "Short description (for Google & link previews)", name: "description", widget: "text", required: false }
+          - { label: "Share image (shown when the site link is shared)", name: "share_image", widget: "image", required: false }
+          - label: "Links (Elsewhere)"
+            name: "links"
+            widget: "object"
+            hint: "Leave one empty to hide its row."
+            fields:
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "Instagram", name: "instagram", widget: "string", required: false }
+              - { label: "Spotify", name: "spotify", widget: "string", required: false }
+              - { label: "Apple Music", name: "apple_music", widget: "string", required: false }
+              - { label: "Email address", name: "email", widget: "string", required: false }
+          - label: "Accent colour"
+            name: "accent"
+            widget: "select"
+            default: "vermilion"
+            options:
+              - { label: "Vermilion (#E4380E)", value: "vermilion" }
+              - { label: "Yellow (#F2B705)", value: "yellow" }
+              - { label: "Blue (#1D3BE0)", value: "blue" }
+              - { label: "Black", value: "black" }
+
+  # ───────────────────────────── 2. Home featured ─────────────────────────────
+  - name: "home"
+    label: "Home page"
+    editor: { preview: false }
+    files:
+      - name: "home"
+        label: "Featured collage"
+        file: "public/content/home.json"
+        fields:
+          - label: "Featured items"
+            name: "items"
+            widget: "list"
+            max: 10
+            typeKey: "type"
+            hint: "Photobooks, single frames and films only. Drag to reorder. 8 looks best."
+            types:
+              - label: "Photobook"
+                name: "photobook"
+                widget: "object"
+                summary: "Photobook — {{fields.ref}}"
+                fields:
+                  - { label: "Photobook", name: "ref", widget: "relation", collection: "photobooks", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"] }
+              - label: "Single frame"
+                name: "frame"
+                widget: "object"
+                summary: "Frame — {{fields.ref}}"
+                fields:
+                  - { label: "Frame", name: "ref", widget: "relation", collection: "frames", value_field: "{{slug}}", search_fields: ["title", "place"], display_fields: ["title", "place"] }
+              - label: "Film"
+                name: "film"
+                widget: "object"
+                summary: "Film — {{fields.ref}}"
+                fields:
+                  - { label: "Film", name: "ref", widget: "relation", collection: "films", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"] }
+
+  # ───────────────────────────── 3. Frames ─────────────────────────────
+  - name: "frames"
+    label: "Single frames"
+    label_singular: "Frame"
+    folder: "public/content/frames"
     create: true
     format: "json"
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    media_folder: "/public/content/images/photos"
-    public_folder: "/content/images/photos"
+    media_folder: "/public/content/images/frames"
+    public_folder: "/content/images/frames"
+    summary: "{{title}} — {{place}}"
+    sortable_fields: ["order", "title", "date"]
     fields:
+      - { label: "Photo", name: "image", widget: "image" }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Place", name: "place", widget: "string" }
-      - { label: "Year", name: "year", widget: "string" }
-      - { label: "Photo", name: "image", widget: "image" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "Alt text (describe the photo for screen readers)", name: "alt", widget: "string" }
+      - { label: "Show on Photography page", name: "show_on_photography", widget: "boolean", default: true }
+      - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100, hint: "Shared with photobooks and text spots on the Photography page." }
 
+  # ───────────────────────────── 4. Photobooks ─────────────────────────────
   - name: "photobooks"
     label: "Photobooks"
+    label_singular: "Photobook"
     folder: "public/content/photobooks"
     create: true
     format: "json"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     media_folder: "/public/content/images/photobooks"
     public_folder: "/content/images/photobooks"
+    sortable_fields: ["order", "title"]
     fields:
-      - { label: "Title (place name)", name: "title", widget: "string" }
-      - { label: "Year", name: "year", widget: "string" }
-      - { label: "Photos (first one is used as the cover)", name: "photos", widget: "list", field: { label: "Photo", name: "image", widget: "image" } }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "URL name", name: "slug", widget: "string", required: false, hint: "e.g. new-york → /photobook/new-york. Leave empty to use the title." }
+      - { label: "Cover (shown at 4:5)", name: "cover", widget: "image", required: false, hint: "Empty = first photo is used." }
+      - { label: "Intro", name: "intro", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text"], required: false }
+      - { label: "Theme", name: "theme", widget: "string", required: false, hint: "e.g. Street" }
+      - { label: "Place", name: "place", widget: "string", required: false }
+      - { label: "Year", name: "year", widget: "string", required: false }
+      - { label: "Camera", name: "camera", widget: "string", required: false }
+      - label: "Photos"
+        name: "photos"
+        widget: "list"
+        summary: "{{fields.caption}}"
+        fields:
+          - { label: "Photo", name: "image", widget: "image" }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+          - { label: "Alt text", name: "alt", widget: "string" }
+      - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100 }
 
+  # ───────────────────────────── 5. Photography text spots ─────────────────────────────
+  - name: "words"
+    label: "Photography text spots"
+    label_singular: "Text spot"
+    folder: "public/content/words"
+    create: true
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "text"
+    summary: "{{text}}"
+    fields:
+      - { label: "Text", name: "text", widget: "text", required: false, hint: "Leave empty to hide it — it leaves no gap." }
+      - label: "Style"
+        name: "style"
+        widget: "select"
+        default: "line"
+        options:
+          - { label: "Line — accent italic serif", value: "line" }
+          - { label: "Note — small sans", value: "note" }
+          - { label: "Plain — serif", value: "plain" }
+      - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100 }
+
+  # ───────────────────────────── 6. Films ─────────────────────────────
   - name: "films"
     label: "Films"
+    label_singular: "Film"
     folder: "public/content/films"
     create: true
     format: "json"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
+    media_folder: "/public/content/images/films"
+    public_folder: "/content/images/films"
+    sortable_fields: ["order", "title", "year"]
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "YouTube URL", name: "youtube_url", widget: "string" }
-      - { label: "Pin as 'Start here' featured film", name: "featured", widget: "boolean", default: false }
+      - { label: "YouTube link or ID", name: "youtube_id", widget: "string", hint: "Paste the full YouTube link — the ID is pulled out automatically." }
+      - { label: "Poster frame", name: "poster", widget: "image", required: false, hint: "Empty = YouTube's thumbnail." }
+      - label: "Shape"
+        name: "ratio"
+        widget: "select"
+        default: "16:9"
+        options:
+          - { label: "16:9 landscape", value: "16:9" }
+          - { label: "2.39:1 widescreen", value: "2.39:1" }
+          - { label: "1:1 square", value: "1:1" }
+          - { label: "4:5 portrait", value: "4:5" }
+          - { label: "9:16 vertical", value: "9:16" }
+          - { label: "Auto (from the poster)", value: "auto" }
+      - { label: "Type", name: "type", widget: "select", options: ["Travel film", "Vlog", "Piano cover", "Film"], default: "Travel film" }
+      - { label: "Lede (one line)", name: "lede", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "text", required: false }
+      - { label: "Year", name: "year", widget: "string", required: false }
+      - { label: "Runtime", name: "runtime", widget: "string", required: false, hint: "e.g. 8 min" }
+      - { label: "Pin to the top", name: "pinned", widget: "boolean", default: false }
+      - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100 }
+
+  # ───────────────────────────── 7. Music ─────────────────────────────
+  - name: "music"
+    label: "Music"
+    editor: { preview: false }
+    files:
+      - name: "music"
+        label: "Single"
+        file: "public/content/music.json"
+        media_folder: "/public/content/images/music"
+        public_folder: "/content/images/music"
+        fields:
+          - { label: "Song title", name: "title", widget: "string" }
+          - { label: "Artwork (square)", name: "artwork", widget: "image" }
+          - { label: "Year", name: "year", widget: "string", required: false }
+          - { label: "Runtime", name: "runtime", widget: "string", required: false, hint: "e.g. 3:12" }
+          - { label: "Note", name: "note", widget: "text", required: false }
+          - { label: "Preview clip (MP3)", name: "preview_mp3", widget: "file", required: false, hint: "A 30-second clip, or the full song plus a start time below. Empty = Spotify player." }
+          - { label: "Preview starts at (seconds)", name: "preview_start", widget: "number", value_type: "int", default: 0, required: false }
+          - { label: "Spotify link", name: "spotify_url", widget: "string", required: false }
+          - { label: "Apple Music link", name: "apple_music_url", widget: "string", required: false }
+          - label: "Credits"
+            name: "credits"
+            widget: "list"
+            summary: "{{fields.role}}: {{fields.name}}"
+            default: [{ role: "Written", name: "" }, { role: "Produced", name: "" }, { role: "Released", name: "" }]
+            fields:
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Name / date", name: "name", widget: "string" }
+
+  # ───────────────────────────── 8. Off Camera notes ─────────────────────────────
+  - name: "notes"
+    label: "Off Camera notes"
+    label_singular: "Note"
+    folder: "public/content/notes"
+    create: true
+    extension: "md"
+    format: "json-frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    media_folder: "/public/content/images/notes"
+    public_folder: "/content/images/notes"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "URL name", name: "slug", widget: "string", required: false, hint: "Leave empty to use the title." }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Place", name: "place", widget: "string", required: false }
+      - { label: "Dek (one line for the list)", name: "dek", widget: "string", required: false }
+      - { label: "Standfirst", name: "standfirst", widget: "text", required: false }
+      - { label: "Lead photo", name: "lead_image", widget: "image", required: false }
+      - { label: "Lead photo caption", name: "lead_caption", widget: "string", required: false }
+      - { label: "Lead photo alt text", name: "lead_alt", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "markdown", hint: "Use + → Pull quote / Photo with caption to add those blocks." }
+      - { label: "Draft (hide from the site)", name: "draft", widget: "boolean", default: false, required: false }

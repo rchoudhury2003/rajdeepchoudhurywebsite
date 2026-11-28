@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<script src="/assets/films.js?v={{v}}" defer></script>
+</head>
+<body>
+<div class="root">
+{{> chrome}}
+
+<h1 class="sr-only">Films</h1>
+<div class="giant" aria-hidden="true">
+  <div class="mq" style="--gt:31vw;--gtp:46vw;--dur:30s"><span>Films</span><span>Films</span><span>Films</span><span>Films</span></div>
+</div>
+<div class="subline">
+  <span>Travel films, vlogs &amp; piano covers</span>
+  <a href="{{youtube_url}}" class="hov" rel="noopener">Everything on YouTube ↗</a>
+</div>
+
+<main id="films" class="films-main"></main>
+</div>
+<script id="rc-data" type="application/json">{{{data}}}</script>
+</body>
+</html>
