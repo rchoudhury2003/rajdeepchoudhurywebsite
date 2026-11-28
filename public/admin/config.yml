@@ -104,7 +104,7 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Place", name: "place", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: "Alt text (describe the photo for screen readers)", name: "alt", widget: "string" }
+      - { label: "Alt text (describe the photo for screen readers)", name: "alt", widget: "string", required: false }
       - { label: "Show on Photography page", name: "show_on_photography", widget: "boolean", default: true }
       - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100, hint: "Shared with photobooks and text spots on the Photography page." }
 
@@ -135,7 +135,7 @@ collections:
         fields:
           - { label: "Photo", name: "image", widget: "image" }
           - { label: "Caption", name: "caption", widget: "string", required: false }
-          - { label: "Alt text", name: "alt", widget: "string" }
+          - { label: "Alt text", name: "alt", widget: "string", required: false }
       - { label: "Order (lower comes first)", name: "order", widget: "number", value_type: "int", default: 100 }
 
   # ───────────────────────────── 5. Photography text spots ─────────────────────────────
